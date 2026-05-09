@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+:root {
+  /* === CORE PALETTE === */
+  --dark-navy: #242F40;
+  --slate-blue: #384358;
+  --peach: #FFA586;
+  --crimson: #B51A2B;
+  --deep-burgundy: #541A2B;
+
+  /* === SEMANTIC TOKENS === */
+  --background: var(--dark-navy);
+  --background-alt: #1E2836;
+  --foreground: #F0F0F0;
+  --foreground-muted: #A0A8B4;
+
+  --primary: var(--peach);
+  --primary-dark: #E88A6E;
+  --primary-glow: rgba(255, 165, 134, 0.2);
+
+  --accent: var(--crimson);
+  --accent-light: #D42030;
+  --accent-glow: rgba(181, 26, 43, 0.3);
+  --accent-subtle: rgba(181, 26, 43, 0.12);
+
+  --burgundy: var(--deep-burgundy);
+  --burgundy-glow: rgba(84, 26, 43, 0.4);
+  --burgundy-light: rgba(84, 26, 43, 0.6);
+
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-hover: rgba(255, 255, 255, 0.07);
+  --surface-elevated: rgba(56, 67, 88, 0.5);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 165, 134, 0.15);
+
+  --success: #22C55E;
+  --error: var(--crimson);
+  --warning: #F59E0B;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--peach) transparent;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(255, 165, 134, 0.3);
+  color: white;
+}
+
+/* === Animated gradient mesh background === */
+.gradient-mesh {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.gradient-mesh::before {
+  content: '';
+  position: absolute;
+  width: 800px;
+  height: 800px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 165, 134, 0.18) 0%, rgba(181, 26, 43, 0.08) 40%, transparent 70%);
+  top: -20%;
+  right: -15%;
+  animation: floatBlob1 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gradient-mesh::after {
+  content: '';
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(84, 26, 43, 0.2) 0%, rgba(36, 47, 64, 0.08) 50%, transparent 70%);
+  bottom: -15%;
+  left: -10%;
+  animation: floatBlob2 25s ease-in-out infinite;
+  will-change: transform;
+}
+
+.gradient-blob-2 {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 165, 134, 0.12) 0%, rgba(56, 67, 88, 0.1) 50%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  animation: floatBlob3 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes floatBlob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(80px, -50px) scale(1.1); }
+  50% { transform: translate(-30px, 60px) scale(0.95); }
+  75% { transform: translate(60px, 40px) scale(1.05); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  25% { transform: translate(-60px, 40px) scale(1.08); }
+  50% { transform: translate(50px, -60px) scale(0.9); }
+  75% { transform: translate(-40px, -30px) scale(1.12); }
+}
+
+@keyframes floatBlob3 {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); }
+  25% { transform: translate(calc(-50% + 70px), calc(-50% - 50px)) scale(1.15); }
+  50% { transform: translate(calc(-50% - 50px), calc(-50% + 40px)) scale(0.9); }
+  75% { transform: translate(calc(-50% + 30px), calc(-50% + 60px)) scale(1.05); }
+}
+
+/* === Glass card base === */
+.glass-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 30px var(--primary-glow);
+}
+
+/* === Text gradient (Peach → Crimson) === */
+.text-gradient {
+  background: linear-gradient(135deg, var(--peach) 0%, var(--crimson) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-warm {
+  background: linear-gradient(135deg, var(--peach) 0%, var(--crimson) 50%, var(--deep-burgundy) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* === Glow effects === */
+.glow-primary {
+  box-shadow: 0 0 25px var(--primary-glow), 0 0 60px rgba(255, 165, 134, 0.05);
+}
+
+.glow-accent {
+  box-shadow: 0 0 25px var(--accent-glow), 0 0 60px rgba(181, 26, 43, 0.05);
+}
+
+.glow-burgundy {
+  box-shadow: 0 0 30px var(--burgundy-glow), 0 0 80px rgba(84, 26, 43, 0.08);
+}
+
+/* === Gradient border === */
+.gradient-border {
+  position: relative;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--peach), var(--crimson));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+/* === Peach underline === */
+.animated-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.animated-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--peach), var(--crimson));
+  transition: width 0.3s ease;
+}
+
+.animated-underline:hover::after {
+  width: 100%;
+}
+
+/* === Peach button base === */
+.btn-peach {
+  background: linear-gradient(135deg, var(--peach) 0%, #E88A6E 100%);
+  color: var(--dark-navy);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-peach:hover {
+  box-shadow: 0 0 30px var(--primary-glow);
+  transform: scale(1.05);
+}
+
+.btn-outline {
+  border: 1px solid var(--border-strong);
+  color: var(--peach);
+  transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 165, 134, 0.08);
+  border-color: var(--peach);
+}
+
+/* === Crimson accent button === */
+.btn-accent {
+  background: linear-gradient(135deg, var(--crimson) 0%, var(--deep-burgundy) 100%);
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-accent:hover {
+  box-shadow: 0 0 30px var(--accent-glow);
+  transform: scale(1.05);
+}
+
+/* === Section padding === */
+.section-padding {
+  padding: 6rem 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding: 8rem 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section-padding {
+    padding: 10rem 2rem;
+  }
+}
+
+/* === Grid pattern overlay === */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(255, 165, 134, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 165, 134, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* === Noise texture === */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.015;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 256px 256px;
+}
+
+/* === Burgundy section bg === */
+.bg-burgundy-section {
+  background: linear-gradient(180deg, var(--background) 0%, var(--deep-burgundy) 30%, var(--background) 100%);
+}
+
+/* === Slate blue card bg === */
+.card-slate {
+  background: var(--surface-elevated);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* === Peach accent dot === */
+.accent-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--peach);
+  display: inline-block;
+}
+
+/* === Crimson accent section === */
+.bg-crimson-section {
+  background: linear-gradient(180deg, var(--background) 0%, rgba(181, 26, 43, 0.08) 25%, rgba(84, 26, 43, 0.15) 50%, var(--background) 100%);
+}
+
+/* === Peach glow underline === */
+.glow-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.glow-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--peach);
+  box-shadow: 0 0 12px var(--primary-glow), 0 0 24px rgba(255, 165, 134, 0.1);
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--slate-blue);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--peach);
+}
+
+/* === Focus ring === */
+*:focus-visible {
+  outline: 2px solid var(--peach);
+  outline-offset: 2px;
+}
+
+/* === Pulse orb for hero === */
+.hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: pulseOrb 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.hero-orb:nth-child(2) {
+  animation-delay: 3s;
+}
+
+.hero-orb:nth-child(3) {
+  animation-delay: 6s;
+}
+
+@keyframes pulseOrb {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+}
+
+/* === Stats shimmer === */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-text {
+  background: linear-gradient(90deg, var(--peach) 0%, #fff 50%, var(--peach) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
